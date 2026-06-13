@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>En memoria de mi abuelo</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background-color:#f5f1ed;
+    color:#333;
+    text-align:center;
+}
+
+header{
+    background-color:#6d4c41;
+    color:white;
+    padding:40px 20px;
+}
+
+header img{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid white;
+    margin-bottom:20px;
+}
+
+h1{
+    margin:10px 0;
+}
+
+.frase{
+    font-style:italic;
+    max-width:700px;
+    margin:20px auto 0 auto;
+    line-height:1.5;
+}
+
+.contenedor{
+    padding:30px 20px;
+}
+
+.galeria{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.galeria img{
+    width:250px;
+    max-width:90%;
+    border-radius:12px;
+    cursor:pointer;
+    transition:transform 0.2s;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+.galeria img:hover{
+    transform:scale(1.03);
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+
+footer{
+    margin-top:40px;
+    padding:25px;
+    background:#eee;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <img src="images/principal.jpeg" alt="Foto principal">
+
+    <h1>En memoria de [Nombre de tu abuelo]</h1>
+
+    <p>[Fecha de nacimiento] – [Fecha de fallecimiento]</p>
+
+    <div class="frase">
+        "Tu amor, tus enseñanzas y tu recuerdo vivirán por siempre en nuestros corazones."
+    </div>
+
+</header>
+
+<div class="contenedor">
+
+    <h2>Galería de recuerdos</h2>
+
+    <div class="galeria">
+
+        <img src="images/foto1.jpeg" onclick="abrir(this.src)">
+        <img src="images/foto2.jpeg" onclick="abrir(this.src)">
+        <img src="images/foto3.jpeg" onclick="abrir(this.src)">
+        <img src="images/foto4.jpeg" onclick="abrir(this.src)">
+        <img src="images/foto5.jpeg" onclick="abrir(this.src)">
+        <img src="images/foto6.jpeg" onclick="abrir(this.src)">
+
+    </div>
+
+</div>
+
+<div class="modal" id="modal" onclick="cerrar()">
+    <img id="imagenGrande">
+</div>
+
+<footer>
+    Siempre vivirás en nuestros corazones.
+</footer>
+
+<script>
+function abrir(imagen){
+    document.getElementById("modal").style.display="flex";
+    document.getElementById("imagenGrande").src=imagen;
+}
+
+function cerrar(){
+    document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
